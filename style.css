@@ -1,0 +1,164 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #183153;
+  background: linear-gradient(135deg, #74b9ff, #a29bfe);
+}
+
+.container,
+.weather-app,
+.app {
+  width: min(92vw, 420px);
+  padding: 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 40px rgba(24, 49, 83, 0.18);
+}
+
+h1,
+h2,
+p {
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.search-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+form,
+.search,
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid #dfe6ee;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #0984e3;
+  box-shadow: 0 0 0 3px rgba(9, 132, 227, 0.12);
+}
+
+button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  background: #0984e3;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: #0874c5;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.weather,
+.weather-info,
+.result {
+  text-align: center;
+}
+
+.weather img,
+.weather-icon,
+.icon {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.temperature,
+.temp {
+  margin: 8px 0;
+  font-size: 52px;
+  font-weight: bold;
+}
+
+.city,
+.location,
+.description {
+  margin: 6px 0;
+}
+
+.description {
+  text-transform: capitalize;
+}
+
+.details,
+.extra-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.details div,
+.extra-info div {
+  padding: 12px;
+  border-radius: 10px;
+  background: #f1f5f9;
+}
+
+.error {
+  color: #d63031;
+  text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+footer{
+    text-align: center;
+    border-top: 1px solid #f1f5f9;
+    margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+  .container,
+  .weather-app,
+  .app {
+    width: 92vw;
+    padding: 22px;
+  }
+
+  form,
+  .search,
+  .search-box {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}

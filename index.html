@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="weather-app">
+        <header>
+            <h1>Weather App</h1>
+            <p>Discover the weather in the world</p>
+        </header>
+        <div class="search-container">
+            <input type="text" placeholder="Enter a city name" id="city-input">
+            <button id="search-btn">Search</button>
+        </div>
+        <div id="loading" class="hidden">
+            Loading weather data...
+        </div>
+        <p id="error-message"></p>
+
+        <div class="weather-container">
+
+        </div>
+
+        <footer>
+            Weather data by <a href="https://open-meteo.com">Open Meteo</a>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
