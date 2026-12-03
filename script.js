@@ -10,7 +10,11 @@ var loading = document.getElementById("loading")
 
 var errorMessage = document.getElementById("error-message")
 
+var city = document.getElementById("city-name")
 
+var countryName = document.getElementById("country-name")
+
+var temperature = document.getElementById("temperature")
 // Search City Event
 
 searchButton.addEventListener("click" , function(){
@@ -62,12 +66,34 @@ function searchCity() {
             try {
                 data = JSON.parse(xhr.responseText)
             } catch (error) {
-                console.log(error)
+                
+                displayError("Unable to parse weather information")
+                finishLoading()
+                return
             }
+
+            // Check if city exists
+
+            if (!data.results || data.results.length === 0) {
+                displayError("City not found. Please try another city")
+                finishLoading()
+                return
+            }
+
+            
+
+            var cityData = data.results[0]
+           
+            getWeather(
+                cityData.latitude,
+                cityData.longitude,
+                cityData.name,
+                cityData.country
+            )
 
             finishLoading()
         }else {
-            alert("Cannot retrieve weather information")
+            displayError("Cannot retrieve weather information")
         }
     } 
 
@@ -83,10 +109,65 @@ function searchCity() {
 
 
 
+function getWeather(latitude , longitude , city , country) {
+    
+    var weatherURL = "https://api.open-meteo.com/v1/forecast"
+                      + "?latitude=" + latitude
+                      + "&longitude=" + longitude
+                      + "&current=temperature_2m"
+                      + ",relative_humidity_2m"
+                      + ",apparent_temperature"
+                      + ",wind_speed_10m"
+                      + ",weather_code"
+
+    var xhr = new XMLHttpRequest()     
+    
+    xhr.open("GET" , weatherURL)
+
+    xhr.onload = function(){
+        if (xhr.status === 200) {
+            var data
+
+            try {
+                data = JSON.parse(xhr.responseText)
+            } catch (error) {
+                displayError("Unable to parse weather data") 
+                finishLoading()
+                return   
+            }
+
+            // Display weather
+            displayWeather(data , city , country)
+        }else {
+            displayError("Unable to retrieve weather data")
+        }
+        finishLoading()
+    }
+
+    xhr.onerror = function(){
+        displayError("Network error !")
+        finishLoading()
+    }
+
+    xhr.send()
+}
 
 
 
+function displayWeather(weatherInfo , cityName , country ){
 
+  var currentWeather = weatherInfo.current
+
+  // Location
+
+  city.textContent = cityName
+
+  countryName.textContent = country
+
+  // Temperature
+
+  temperature.textContent = Math.round(currentWeather.temperature_2m) + "°C"
+}
 
 
 
@@ -110,4 +191,16 @@ function finishLoading() {
     searchButton.disabled = false
 
     searchButton.textContent = "Search"
+}
+
+function displayError(message) {
+    errorMessage.textContent = message
+
+    errorMessage.classList.remove("hidden")
+}
+
+function hideError() {
+    errorMessage.classList.add("hidden")
+
+    errorMessage.textContent = ""
 }
